@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Preface Digital Solutions: Agency Website
 
-## Getting Started
+## Stack
+Next.js 16.5 (App Router, Turbopack), TypeScript, three.js, GSAP + ScrollTrigger, plain CSS.
+Font: Plus Jakarta Sans.
+Install: `npm i three gsap` and `npm i -D @types/three`
 
-First, run the development server:
+## Design rules
+- Colors: black #07090c, white #ffffff, cyan #00e5ff, red #ff2e43 (halka use)
+- Border radius sirf 1px (kuch purane round buttons chhod kar)
+- Professional, naya, animated design. Basic ya repeat design nahi
+- Har section me alag button animation
+- Code halka rahe, loading fast ho
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Pages aur components (components/)
+- Layout: Navbar/Navbar (curtain menu), Footer/Footer (Home par hidden, `YEAR` constant)
+- Home: Home/H-bannar (sirf video, thought line, Explore More -> /about)
+- About: About/About, About-3d (3D laptop), Story (5-step build process), Why (horizontal scroll)
+- Services: Services/ServiceBanner (shader slider), ServiceDetails, ServiceFaq
+- Portfolio: Portfolio/WorkBanner (3D drag wall), CaseStudy (Lookbook expanding panels)
+- Contact: Contact/Contact (3-step form, WhatsApp), ContactGlobe (3D globe)
+- Blog: Blog/BlogBanner (3D page flip), BlogList (filter + side drawer)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Har component ki CSS usi folder me hai. Routes `app/<page>/page.tsx` me hain.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Baaki kaam
+- [ ] Sample images aur video badalna
+- [ ] Asli projects, links aur blog articles daalna
+- [ ] WhatsApp, email, phone, social links (Footer, Contact)
+- [ ] Footer me Contact page par CTA block hide hua ya nahi, check karna
+- [ ] Unused files delete: Home-ani.tsx, ContactWave.tsx
+- [ ] Mobile testing aur `npm run build`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Mere sath kaam kaise karein
+- Hinglish me reply
+- Ek baar me ek section, file par NEW ya REPLACE likho
+- Code seedha chat me do, download file nahi

@@ -1,0 +1,129 @@
+.film { position: relative; height: 100svh; overflow: hidden; background: var(--black); }
+
+.film-frame {
+  position: absolute;
+  inset: 0;
+  animation: frame 2s 0.3s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+.film-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: zoom 3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.shutters { position: absolute; inset: 0; display: flex; pointer-events: none; }
+.shutters span {
+  flex: 1;
+  margin-right: -1px;
+  background: var(--black);
+  border-bottom: 4px solid var(--cyan);
+  animation: shutter 1s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+.shutters span:nth-child(even) {
+  border-bottom: 0;
+  border-top: 4px solid var(--red);
+  animation-name: shutterDown;
+}
+
+/* left side thought */
+.thought {
+  position: absolute;
+  left: clamp(16px, 4vw, 48px);
+  top: 50%;
+  padding-left: 14px;
+  border-left: 3px solid var(--cyan);
+  font-size: clamp(16px, 2vw, 22px);
+  font-weight: 700;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+  animation: slideIn 0.8s 1.2s ease both;
+}
+
+.explore {
+  position: absolute;
+  left: 50%;
+  bottom: 48px;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 8px 8px 28px;
+  border: 0;
+  background: var(--white);
+  color: var(--black);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  animation: up 0.6s 1.2s ease both;
+}
+.explore i {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: var(--cyan);
+  font-style: normal;
+  transition: background 0.3s, color 0.3s;
+}
+.explore:hover i { background: var(--red); color: var(--white); animation: drop 0.7s ease infinite; }
+.explore::before, .explore::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 0 solid var(--cyan);
+  transition: inset 0.3s ease;
+}
+.explore::before { inset: -8px auto auto -8px; border-width: 2px 0 0 2px; }
+.explore::after { inset: auto -8px -8px auto; border-width: 0 2px 2px 0; }
+.explore:hover::before { inset: -14px auto auto -14px; }
+.explore:hover::after { inset: auto -14px -14px auto; }
+
+.control {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  background: rgba(7, 9, 12, 0.45);
+  transition: background 0.3s, border-color 0.3s;
+}
+.control:hover { background: var(--red); border-color: var(--red); }
+.icon-pause { width: 12px; height: 14px; border-inline: 4px solid var(--white); }
+.icon-play {
+  margin-left: 3px;
+  border-block: 7px solid transparent;
+  border-left: 11px solid var(--white);
+}
+
+.wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: var(--cyan);
+  border-top: 10px solid var(--red);
+  transform: translateY(105%);
+  transition: transform 0.65s cubic-bezier(0.76, 0, 0.24, 1);
+  pointer-events: none;
+}
+.wipe--on { transform: none; }
+
+@keyframes shutter { to { transform: translateY(-102%); } }
+@keyframes shutterDown { to { transform: translateY(102%); } }
+@keyframes zoom { from { transform: scale(1.35); } to { transform: scale(1); } }
+@keyframes frame {
+  from { clip-path: inset(14% 18% round 28px); }
+  to { clip-path: inset(0 round 0); }
+}
+@keyframes slideIn { from { opacity: 0; transform: translateX(-30px); } }
+@keyframes up { from { opacity: 0; transform: translateY(30px); } }
+@keyframes drop { 50% { transform: translateY(4px); } }
+
+@media (max-width: 640px) {
+  .explore { bottom: 90px; }
+}

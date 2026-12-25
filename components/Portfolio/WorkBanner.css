@@ -1,0 +1,101 @@
+.wb {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--black);
+  color: var(--white);
+}
+.wb-canvas { position: absolute; inset: 0; cursor: grab; touch-action: pan-y; }
+.wb-canvas:active { cursor: grabbing; }
+.wb-canvas canvas { display: block; }
+
+.wb-cursor {
+  position: absolute;
+  top: -36px;
+  left: -36px;
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--cyan);
+  color: var(--black);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wb-head {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 80px clamp(16px, 5vw, 70px) 34px;
+  width: 100%;
+  font-size: clamp(42px, 8vw, 124px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  background: linear-gradient(transparent, rgba(7, 9, 12, 0.95));
+  pointer-events: none;
+  transition: opacity 0.35s, translate 0.35s;
+}
+.wb-head span { display: block; margin-top: 12px; font-size: 12px; letter-spacing: 0.3em; color: var(--cyan); }
+.wb-head--hide { opacity: 0; translate: 0 30px; }
+
+.wb-detail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 16px;
+  text-align: center;
+  animation: wbIn 0.6s 0.25s ease both;
+}
+.wb-detail p { font-size: 12px; font-weight: 800; letter-spacing: 0.24em; text-transform: uppercase; color: var(--cyan); }
+.wb-detail h2 { margin: 6px 0 18px; font-size: clamp(32px, 5vw, 68px); letter-spacing: -0.035em; }
+
+.wb-close {
+  position: fixed;
+  top: 92px;
+  right: clamp(16px, 4vw, 48px);
+  padding: 12px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 1px;
+  background: var(--black);
+  font-size: 12px;
+  font-weight: 800;
+}
+.wb-close:hover { background: var(--red); border-color: var(--red); }
+
+/* skew sweep button */
+.wb-visit {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 17px 40px;
+  border-radius: 1px;
+  background: var(--white);
+  color: var(--black);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.wb-visit::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -30%;
+  background: var(--cyan);
+  transform: translateX(-105%) skewX(-24deg);
+  transition: transform 0.55s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.wb-visit:hover::before, .wb-visit:focus-visible::before { transform: translateX(0) skewX(-24deg); }
+
+@keyframes wbIn { from { opacity: 0; transform: translateY(30px); } }

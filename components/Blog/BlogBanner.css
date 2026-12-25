@@ -1,0 +1,63 @@
+.bb {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  align-items: center;
+  min-height: 100svh;
+  padding: 100px clamp(16px, 5vw, 70px) 30px;
+  overflow: hidden;
+  background: radial-gradient(circle at 72% 55%, #103440, var(--black) 55%);
+  color: var(--white);
+}
+.bb-text { position: relative; z-index: 1; min-width: 0; }
+.bb-kicker { font-size: 12px; font-weight: 800; letter-spacing: 0.3em; text-transform: uppercase; color: var(--cyan); }
+.bb h1 { margin: 16px 0 44px; font-size: clamp(40px, 5.4vw, 84px); line-height: 1.02; letter-spacing: -0.045em; }
+
+.bb-post { min-height: 110px; padding-left: 18px; border-left: 2px solid var(--red); animation: bbUp 0.6s ease both; }
+.bb-post span { font-size: 12px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.6; }
+.bb-post h2 { max-width: 380px; margin-top: 8px; font-size: 22px; line-height: 1.35; }
+
+.bb-book { height: min(75svh, 700px); min-width: 0; cursor: pointer; }
+.bb-book canvas { display: block; }
+
+.bb-actions { display: flex; gap: 10px; margin-top: 34px; }
+.bb-arrow {
+  width: 54px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 1px;
+  background: transparent;
+  transition: background 0.3s, color 0.3s;
+}
+.bb-arrow:hover { background: var(--white); color: var(--black); }
+
+/* page fold button */
+.fold {
+  position: relative;
+  padding: 18px 34px;
+  border-radius: 1px;
+  background: var(--cyan);
+  color: var(--black);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.fold::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  background: linear-gradient(225deg, var(--black) 50%, var(--white) 50%);
+  box-shadow: -4px 4px 10px rgba(0, 0, 0, 0.3);
+  transition: width 0.35s ease, height 0.35s ease;
+}
+.fold:hover::after, .fold:focus-visible::after { width: 24px; height: 24px; }
+
+@keyframes bbUp { from { opacity: 0; transform: translateY(24px); } }
+
+@media (max-width: 860px) {
+  .bb { grid-template-columns: 1fr; gap: 20px; }
+  .bb h1 { margin-bottom: 24px; }
+  .bb-book { height: 380px; }
+}
