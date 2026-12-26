@@ -69,18 +69,12 @@ export default function Navbar() {
               <Link
                 href={link.href}
                 className={pathname === link.href ? "row row--active" : "row"}
+                aria-current={pathname === link.href ? "page" : undefined}
                 onClick={() => setOpen(false)}
               >
                 <span className="row-text">
                   <small>0{i + 1}</small>
                   {link.name}
-                </span>
-                <span className="band" aria-hidden="true">
-                  <span className="band-track">
-                    {Array.from({ length: 12 }).map((_, n) => (
-                      <span key={n}>{link.name} <em>✦</em></span>
-                    ))}
-                  </span>
                 </span>
               </Link>
             </li>

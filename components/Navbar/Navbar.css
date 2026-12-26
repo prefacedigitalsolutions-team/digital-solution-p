@@ -5,7 +5,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 18px clamp(16px, 4vw, 48px);
+  padding: 16px clamp(16px, 4vw, 48px);
   background: linear-gradient(rgba(7, 9, 12, 0.85), transparent);
   animation: barIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
@@ -13,20 +13,20 @@
 
 .brand { display: flex; align-items: center; gap: 12px; }
 .brand-mark {
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
   background: var(--cyan);
   color: var(--black);
-  font-size: 22px;
+  font-size: 20px;
   clip-path: polygon(0 0, 100% 0, 100% 70%, 70% 100%, 0 100%);
   box-shadow: inset 0 -4px 0 var(--red);
 }
-.brand-mark b { display: block; transition: transform 0.6s ease; }
+.brand-mark b { display: block; font-weight: 700; transition: transform 0.6s ease; }
 .brand:hover .brand-mark b { transform: rotateY(360deg); }
-.brand-name { font-weight: 800; letter-spacing: 0.18em; font-size: 17px; line-height: 1.1; }
-.brand-name small { display: block; font-size: 9px; letter-spacing: 0.32em; color: var(--cyan); }
+.brand-name { font-weight: 700; letter-spacing: 0.18em; font-size: 15px; line-height: 1.2; }
+.brand-name small { display: block; font-size: 8px; font-weight: 500; letter-spacing: 0.32em; color: var(--cyan); }
 
 .bar-right { display: flex; align-items: center; gap: 12px; }
 
@@ -34,47 +34,50 @@
 .wave {
   display: flex;
   overflow: hidden;
-  padding: 0 24px;
-  height: 46px;
-  line-height: 46px;
+  padding: 0 22px;
+  height: 42px;
+  line-height: 42px;
   border: 1px solid rgba(255, 255, 255, 0.35);
-  font-size: 14px;
-  font-weight: 700;
+  border-radius: 1px;
+  font-size: 13px;
+  font-weight: 500;
   transition: border-color 0.3s, background 0.3s, color 0.3s;
 }
-.wave span { display: block; text-shadow: 0 46px 0 currentColor; transition: transform 0.35s ease; }
+.wave span { display: block; text-shadow: 0 42px 0 currentColor; transition: transform 0.35s ease; }
 .wave:hover { background: var(--white); color: var(--black); border-color: var(--white); }
-.wave:hover span { transform: translateY(-46px); }
+.wave:hover span { transform: translateY(-42px); }
 
 .toggle {
   display: flex;
   align-items: center;
   gap: 14px;
-  height: 46px;
-  padding: 0 18px;
+  height: 42px;
+  padding: 0 16px;
   border: 0;
+  border-radius: 1px;
   background: var(--cyan);
   color: var(--black);
-  font-weight: 800;
+  font-size: 13px;
+  font-weight: 600;
   transition: background 0.3s;
 }
 .bar--open .toggle { background: var(--red); color: var(--white); }
 .toggle-label { height: 20px; line-height: 20px; overflow: hidden; }
 .toggle-label span { display: block; transition: transform 0.4s ease; }
 .bar--open .toggle-label span { transform: translateY(-100%); }
-.toggle-icon { position: relative; width: 24px; height: 12px; }
+.toggle-icon { position: relative; width: 22px; height: 12px; }
 .toggle-icon i {
   position: absolute;
   right: 0;
-  width: 24px;
-  height: 2px;
+  width: 22px;
+  height: 1.5px;
   background: currentColor;
   transition: 0.35s ease;
 }
 .toggle-icon i:first-child { top: 1px; }
-.toggle-icon i:last-child { top: 9px; width: 14px; }
-.toggle:hover i:last-child { width: 24px; }
-.bar--open .toggle-icon i { top: 5px; width: 24px; transform: rotate(45deg); }
+.toggle-icon i:last-child { top: 9px; width: 13px; }
+.toggle:hover i:last-child { width: 22px; }
+.bar--open .toggle-icon i { top: 5px; width: 22px; transform: rotate(45deg); }
 .bar--open .toggle-icon i:last-child { transform: rotate(-45deg); }
 
 .overlay {
@@ -101,32 +104,64 @@
 
 .overlay-list {
   position: absolute;
-  inset: 92px 0 60px;
+  inset: 88px 0 60px;
   display: flex;
   flex-direction: column;
   overflow-y: auto;
 }
 .overlay-list li {
   flex: 1;
-  min-height: 62px;
+  min-height: 56px;
   display: flex;
   overflow: hidden;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
+
+/* active page aage, baki piche */
 .row {
   position: relative;
   width: 100%;
   display: flex;
   align-items: center;
   padding: 0 clamp(16px, 4vw, 48px);
-  font-size: clamp(28px, 7vh, 64px);
-  font-weight: 800;
+  font-size: clamp(24px, 5.2vh, 46px);
+  font-weight: 300;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
+  opacity: 0.3;
+  filter: blur(1px);
+  transition: opacity 0.5s ease, filter 0.5s ease, padding 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
+.row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20%;
+  bottom: 20%;
+  width: 3px;
+  background: var(--cyan);
+  transform: scaleY(0);
+  transition: transform 0.45s ease;
+}
+.row--active { opacity: 1; filter: none; }
+.row--active::before { transform: scaleY(1); }
+
+@media (hover: hover) {
+  .overlay-list:hover .row { opacity: 0.25; filter: blur(2px); }
+  .overlay-list:hover .row::before { transform: scaleY(0); }
+  .overlay-list .row:hover {
+    opacity: 1;
+    filter: none;
+    padding-left: calc(clamp(16px, 4vw, 48px) + 20px);
+  }
+  .overlay-list .row:hover::before { transform: scaleY(1); }
+}
+.overlay-list .row:focus-visible { opacity: 1; filter: none; }
+
 .row-text {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 22px;
   opacity: 0;
   transform: translateY(110%);
   transition: transform 0.5s ease, opacity 0.3s;
@@ -136,25 +171,8 @@
   transform: none;
   transition-delay: calc(0.55s + var(--i) * 0.06s);
 }
-.row-text small { font-size: 13px; color: var(--cyan); }
+.row-text small { font-size: 11px; font-weight: 500; color: var(--cyan); }
 .row--active .row-text { color: var(--cyan); }
-
-.band {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  background: var(--cyan);
-  color: var(--black);
-  clip-path: inset(50% 0);
-  transition: clip-path 0.4s ease;
-}
-.band-track { display: flex; width: max-content; white-space: nowrap; }
-.band-track > span { padding-right: 32px; }
-.band em { font-style: normal; color: var(--red); margin-left: 32px; }
-.row:hover .band, .row:focus-visible .band { clip-path: inset(0); }
-.row:hover .band-track { animation: marquee 10s linear infinite; }
 
 .overlay-foot {
   position: absolute;
@@ -164,13 +182,13 @@
   justify-content: space-between;
   align-items: center;
   padding: 0 clamp(16px, 4vw, 48px);
-  font-size: 12px;
+  font-size: 11px;
+  font-weight: 400;
   opacity: 0;
   transition: opacity 0.3s;
 }
-.overlay--open .overlay-foot { opacity: 0.7; transition-delay: 0.9s; }
+.overlay--open .overlay-foot { opacity: 0.6; transition-delay: 0.9s; }
 
-@keyframes marquee { to { transform: translateX(-50%); } }
 @keyframes barIn { from { opacity: 0; transform: translateY(-100%); } }
 
 @media (max-width: 640px) {
