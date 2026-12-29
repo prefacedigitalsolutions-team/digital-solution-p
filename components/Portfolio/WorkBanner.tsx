@@ -5,14 +5,14 @@ import "./WorkBanner.css";
 
 // [IMAGE SETUP] Apni 10 images ke exact filenames/extensions yahan likhein (folder: public/img/portfolio/)
 const PORTFOLIO_IMAGES = [
+  "meenasa.jpg",
   "corporate-1.jpg",
-  "corporate-2.jpg",
   "rashmi-1.jpg",
   "rashmi-2.jpg",
   "ecatalogue-1.jpg",
-  "ecatalogue-2.jpg",
+  "galium-1.jpg",
   "photoshoot-1.jpg",
-  "photoshoot-2.jpg",
+  "velca.jpg",
   "skv-1.jpg",
   "preface-1.jpg",
 ];

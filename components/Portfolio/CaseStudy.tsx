@@ -5,13 +5,12 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./CaseStudy.css";
 
-// image me website ka lamba full page screenshot daalna
 const works = [
-  { name: "Project 01", type: "Business Website", url: "#", image: "https://picsum.photos/seed/preface-long1/1200/2400" },
-  { name: "Project 02", type: "Online Store", url: "#", image: "https://picsum.photos/seed/preface-long2/1200/2400" },
-  { name: "Project 03", type: "Landing Page", url: "#", image: "https://picsum.photos/seed/preface-long3/1200/2400" },
-  { name: "Project 04", type: "Portfolio Website", url: "#", image: "https://picsum.photos/seed/preface-long4/1200/2400" },
-  { name: "Project 05", type: "Web App", url: "#", image: "https://picsum.photos/seed/preface-long5/1200/2400" },
+  { name: "Project 01", type: "Business Website", url: "#", image: "/img/portfolio/preface-larg.jpg" },
+  { name: "Project 02", type: "Online Store", url: "#", image: "/img/portfolio/corporate-1.jpg" },
+  { name: "Project 03", type: "Landing Page", url: "#", image: "/img/portfolio/ecatalogue-1.jpg" },
+  { name: "Project 04", type: "Portfolio Website", url: "#", image: "/img/portfolio/photoshoot-1.jpg" },
+  { name: "Project 05", type: "Web App", url: "#", image: "/img/portfolio/rashmi-1.jpg" },
 ];
 
 export default function CaseStudy() {
