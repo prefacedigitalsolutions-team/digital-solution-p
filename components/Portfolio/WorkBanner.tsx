@@ -3,12 +3,26 @@
 import { useEffect, useRef, useState } from "react";
 import "./WorkBanner.css";
 
-// apne asli projects yahan daalo
-const projects = Array.from({ length: 8 }, (_, i) => ({
-  name: `Project 0${i + 1}`,
+// [IMAGE SETUP] Apni 10 images ke exact filenames/extensions yahan likhein (folder: public/img/portfolio/)
+const PORTFOLIO_IMAGES = [
+  "corporate-1.jpg",
+  "corporate-2.jpg",
+  "rashmi-1.jpg",
+  "rashmi-2.jpg",
+  "ecatalogue-1.jpg",
+  "ecatalogue-2.jpg",
+  "photoshoot-1.jpg",
+  "photoshoot-2.jpg",
+  "skv-1.jpg",
+  "preface-1.jpg",
+];
+
+// [IMAGE DATA] Yahan har project ka image path `/img/portfolio/...` ban raha hai
+const projects = PORTFOLIO_IMAGES.map((file, i) => ({
+  name: `Project ${String(i + 1).padStart(2, "0")}`,
   type: "Website Design & Development",
   url: "#",
-  image: `https://picsum.photos/seed/preface-wall-${i}/900/600`,
+  image: `/img/portfolio/${file}`, // <-- YE LINE IMAGE PATH HAI
 }));
 
 const COLS = 8;
@@ -66,19 +80,22 @@ export default function WorkBanner() {
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 60);
       const geometry = new THREE.PlaneGeometry(3, 2, 16, 12);
+
+      // [IMAGE LOADER] Three.js yahan sabhi 10 local images ko texture me load karta hai
       const loader = new THREE.TextureLoader();
-      const textures = projects.map((p) => loader.load(p.image));
+      const textures = projects.map((p) => loader.load(p.image)); // <-- YE LINE IMAGE LOAD KARTI HAI
 
       const tiles = Array.from({ length: COLS * ROWS }, (_, i) => {
         const col = i % COLS;
         const row = Math.floor(i / COLS);
-        const id = (col + row * 3) % projects.length;
+        // [IMAGE REPEAT] `% projects.length` se 10 images 48 tiles par repeat hoti hain
+        const id = i % projects.length;
         const material = new THREE.ShaderMaterial({
           vertexShader: vertex,
           fragmentShader: fragment,
           transparent: true,
           uniforms: {
-            uMap: { value: textures[id] },
+            uMap: { value: textures[id] }, // <-- YE LINE HAR TILE KO IMAGE TEXTURE DETI HAI
             uBend: { value: 0.02 },
             uHover: { value: 0 },
             uOpen: { value: 0 },
@@ -114,7 +131,6 @@ export default function WorkBanner() {
       let selected: (typeof tiles)[number] | null = null;
       let hovered: (typeof tiles)[number] | null = null;
 
-      // mouse ke niche kaunsi tile hai
       const a = new THREE.Vector3();
       const b = new THREE.Vector3();
       const pick = () => {
@@ -213,7 +229,6 @@ export default function WorkBanner() {
           u.uAlpha.value = lerp(u.uAlpha.value, selected && !isOpen ? 0.08 : 1, 0.08);
           u.uBend.value = 0.02 + speed * 0.05;
 
-          // shuru me tiles peeche se udkar aati hain
           const t = Math.min(Math.max((time - born - (i % 13) * 70) / 1300, 0), 1);
           const intro = 1 - Math.pow(1 - t, 3);
           const o = u.uOpen.value;
@@ -251,7 +266,7 @@ export default function WorkBanner() {
         el.removeEventListener("pointercancel", cancel);
         el.removeEventListener("pointerleave", leave);
         tiles.forEach((t) => t.material.dispose());
-        textures.forEach((t) => t.dispose());
+        textures.forEach((t) => t.dispose()); // <-- IMAGE TEXTURES MEMORY CLEANUP
         geometry.dispose();
         renderer.dispose();
         renderer.domElement.remove();
