@@ -5,14 +5,15 @@ import ContactGlobe from "./ContactGlobe";
 import "./Contact.css";
 
 // apni asli details daalo (number: country code ke sath, bina + aur space)
-const WHATSAPP = "910000000000";
+
+const WHATSAPP = "+91-9654525663";
 const EMAIL = "hello@yourdomain.com";
 
 const services = ["Business Website", "Online Store", "Website Redesign", "Landing Page"];
 const titles = ["What do you need?", "About you", "How do we reach you?"];
 
 export default function Contact() {
-  const [step, setStep] = useState(0);
+  const [step, setStep] = useState(0); 
   const [data, setData] = useState({ service: "", name: "", business: "", reach: "", message: "" });
 
   const set = (key: keyof typeof data, value: string) => setData((d) => ({ ...d, [key]: value }));
@@ -102,7 +103,8 @@ ${data.message}`;
                   <span>About your project (optional)</span>
                 </label>
               </>
-            )}
+            )} 
+
           </div>
 
           <div className="ct-actions">
@@ -118,3 +120,7 @@ ${data.message}`;
     </main>
   );
 }
+
+
+
+

@@ -100,7 +100,10 @@ Components: Contact/
 - [ ] Mobile testing, npm run build
 
 ## 7. Mere saath kaam kaise karein
-- Reply Hinglish me
+- Reply mere language me
 - Ek baar me ek file/section, NEW ya REPLACE likho
 - Batao aur kahan change karna hai
 - Code seedha chat me do, download file nahi
+
+
+

@@ -73,8 +73,22 @@
 .ct-field span { position: absolute; left: 0; top: 14px; color: #6b747d; pointer-events: none; transition: 0.25s; }
 .ct-field :focus + span, .ct-field :not(:placeholder-shown) + span { top: -9px; font-size: 12px; font-weight: 800; color: var(--black); }
 
-.ct-actions { display: flex; gap: 12px; margin-top: 24px; }
-.ct-back { padding: 0 22px; border: 1px solid #c5ccd3; border-radius: 1px; background: transparent; color: var(--black); }
+.ct-actions {
+  display: flex; 
+  gap: 12px;
+  margin-top: 24px; 
+}
+
+
+.ct-back {
+   padding: 0 22px; 
+   border: 1px solid #c5ccd3;
+   border-radius: 1px;
+   background:transparent; 
+   color: var(--black); 
+  }
+
+
 .ct-next {
   --x: 50%;
   --y: 50%;
@@ -91,6 +105,8 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
+
+
 .ct-next::before {
   content: "";
   position: absolute;
@@ -99,9 +115,25 @@
   clip-path: circle(0 at var(--x) var(--y));
   transition: clip-path 0.55s ease;
 }
-.ct-next span { position: relative; transition: color 0.3s; }
-.ct-next:hover::before, .ct-next:focus-visible::before { clip-path: circle(150% at var(--x) var(--y)); }
-.ct-next:hover span, .ct-next:focus-visible span { color: var(--black); }
+
+
+.ct-next span {
+   position: relative;
+   transition: color 0.3s;
+   }
+
+
+.ct-next:hover::before, .ct-next:focus-visible::before {
+   clip-path: circle(150% at var(--x) var(--y)); 
+  }
+
+
+
+
+.ct-next:hover span, .ct-next:focus-visible span {
+   color: var(--black); 
+  }
+
 
 @keyframes ctIn { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
 @keyframes ctSlide { from { opacity: 0; transform: translateX(40px); } }
@@ -110,4 +142,11 @@
   .ct { grid-template-columns: 1fr; }
   .ct-globe { height: 340px; flex: none; }
   .ct-panel { padding-block: 60px; }
-}
+}  
+
+
+
+
+
+
+
